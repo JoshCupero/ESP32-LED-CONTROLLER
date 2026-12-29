@@ -6,7 +6,7 @@
 #include <LittleFS.h>
 
 #define LED_PIN 18
-#define NUM_LEDS 144
+#define NUM_LEDS 80
 
 // Function declarations
 void initChristmas();
@@ -98,7 +98,7 @@ void setup() {
     //FastLED.enableAllDrivers();
     //FastLED.setExclusiveDriver(fl::Bus::FLEX_IO);
 
-    FastLED.addLeds<WS2815, LED_PIN, GRB>(
+    FastLED.addLeds<WS2814, LED_PIN, RGB>(
         leds, NUM_LEDS
     );
 
