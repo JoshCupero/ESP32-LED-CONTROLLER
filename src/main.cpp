@@ -84,8 +84,6 @@ void setup() {
         server.send(200, "text/plain", "Mode updated");
     });
 
-    server.begin();
-
 
 
     // Initialize LED strip
