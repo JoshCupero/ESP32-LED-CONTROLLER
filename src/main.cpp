@@ -61,6 +61,14 @@ void setup() {
         Serial.println("LittleFS mount failed");
     } else {
         Serial.println("LittleFS mounted successfully");
+        Serial.printf("Total bytes: %u\n", LittleFS.totalBytes());
+        Serial.printf("Used bytes: %u\n", LittleFS.usedBytes());
+
+        Serial.println(
+            LittleFS.exists("/index.html")
+            ? "index.html found"
+            : "index.html missing"
+        );
     }
 
     server.serveStatic("/", LittleFS, "/index.html");
