@@ -12,6 +12,7 @@
 void initChristmas();
 bool christmas();
 void solid();
+bool white();
 CRGB dimColor(CRGB color, float dim);
 void setupServer();
 void handleWiFi();
@@ -83,6 +84,9 @@ void setup() {
         }
         else if (requestedMode == "christmas") {
             mode = 1;
+        }
+        else if (requestedMode == "white") {
+            mode = 2;
         }
         else {
             server.send(400, "text/plain", "Invalid mode");
@@ -175,6 +179,11 @@ void loop() {
 
         case 1:
             if (christmas()) {
+                ledsNeedUpdate = true;
+            }
+            break;
+        case 2:
+            if (white()) {
                 ledsNeedUpdate = true;
             }
             break;
@@ -396,4 +405,10 @@ bool christmas() {
     }
 
     return false;
+}
+
+
+bool white() {
+    fill_solid(leds, NUM_LEDS, CRGB::White);
+    return true;
 }
