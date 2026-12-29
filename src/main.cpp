@@ -57,7 +57,7 @@ void setup() {
 
     pinMode(button, INPUT_PULLUP);
 
-    if (!LittleFS.begin()) {
+    if (!LittleFS.begin(true)) {
         Serial.println("LittleFS mount failed");
     } else {
         Serial.println("LittleFS mounted successfully");
