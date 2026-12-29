@@ -1,8 +1,9 @@
 #include <Arduino.h>
 #include <FastLED.h>
 #include <WiFi.h>
-#include <WebServer.h>
+#include "WebServer.h"
 #include "secrets.h"
+#include <LittleFS.h>
 
 #define LED_PIN 18
 #define NUM_LEDS 144
@@ -47,6 +48,7 @@ const CRGB christmasColors[] = {
 void setup() {
     Serial.begin(9600);
 
+
     Serial.print("FastLED: ");
     Serial.println(FASTLED_VERSION);
 
@@ -54,6 +56,37 @@ void setup() {
     Serial.println(ESP.getSdkVersion());
 
     pinMode(button, INPUT_PULLUP);
+
+    if (!LittleFS.begin()) {
+        Serial.println("LittleFS mount failed");
+    } else {
+        Serial.println("LittleFS mounted successfully");
+    }
+
+    server.serveStatic("/", LittleFS, "/index.html");
+    server.serveStatic("/style.css", LittleFS, "/style.css");
+    server.serveStatic("/script.js", LittleFS, "/script.js");
+
+    server.on("/api/mode", HTTP_GET, []() {
+        String requestedMode = server.arg("mode");
+
+        if (requestedMode == "solid") {
+            mode = 0;
+        }
+        else if (requestedMode == "christmas") {
+            mode = 1;
+        }
+        else {
+            server.send(400, "text/plain", "Invalid mode");
+            return;
+        }
+
+        server.send(200, "text/plain", "Mode updated");
+    });
+
+    server.begin();
+
+
 
     // Initialize LED strip
     //FastLED.enableAllDrivers();
@@ -75,6 +108,7 @@ void setup() {
 
     // Register endpoints once
     setupServer();
+
 }
 
 void loop() {
@@ -214,12 +248,6 @@ bool readByteArg(const char *name, int &value) {
 // ============================
 
 void setupServer() {
-
-    server.on("/", HTTP_GET, []() {
-        server.send(
-            200, "text/plain", "Hello, world!"
-        );
-    });
 
     server.on("/solid", HTTP_GET, []() {
         mode = 0;
