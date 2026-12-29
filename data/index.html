@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +12,16 @@
 
 <body>
     <h1>ESP32 LED Controller</h1>
-    <button class = "modeButton" data-mode="solid">Solid</button>
-    <button class = "modeButton" data-mode="christmas">Christmas</button>
+
+    <button class="modeButton" data-mode="solid">Solid</button>
+    <button class="modeButton" data-mode="christmas">Christmas</button>
+
+    <div>
+        <label for="brightnessSlider">Brightness:</label>
+        <span id="brightnessValue">32</span>
+
+        <input type="range" id="brightnessSlider"
+               min="0" max="255" value="32">
+    </div>
 </body>
 </html>
