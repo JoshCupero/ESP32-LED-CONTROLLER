@@ -365,7 +365,7 @@ void solid() {
 void initChristmas() {
 
     fill_solid(
-        leds, NUM_LEDS, CRGB(64, 28, 5)
+        leds, NUM_LEDS, CRGB(58, 23, 11)
     );
 
     for (int i = 0; i < NUM_LEDS; i += 5) {
