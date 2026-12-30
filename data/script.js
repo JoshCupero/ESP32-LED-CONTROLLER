@@ -7,8 +7,9 @@ const colorPicker = document.getElementById("colorPicker");
 // Mode selection
 modeButtons.forEach(button => {
     button.addEventListener("click", () => {
+        modeButtons.forEach(btn => btn.classList.remove("selected"));
+        button.classList.add("selected");
         const mode = button.dataset.mode;
-
         fetch(`/api/mode?mode=${mode}`);
     });
 });
