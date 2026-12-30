@@ -102,11 +102,11 @@ void setup() {
     //FastLED.enableAllDrivers();
     //FastLED.setExclusiveDriver(fl::Bus::FLEX_IO);
 
-    FastLED.addLeds<WS2813, LED_PIN, RGB>(leds, NUM_LEDS)
+    FastLED.addLeds<WS2814, LED_PIN, RGB>(leds, NUM_LEDS)
         .setRgbw(fl::Rgbw(
             4000,
             fl::RGBW_MODE::kRGBWExactColors,
-            W0
+            W3
         ));
 
     FastLED.setBrightness(brightness);
