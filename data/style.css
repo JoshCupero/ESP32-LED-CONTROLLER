@@ -14,19 +14,16 @@ body {
     background-color: darkblue;
 }
 
-.powerButton {
+#powerButton {
     cursor: pointer;
     background-color: green;
     color: white;
 }
 
-.powerButton.selected {
+#powerButton.selected {
     background-color: red;
 }
 
-.powerButton.selected {
-    background-color: darkblue;
-}
 button:hover {
     background-color: darkblue;
 }

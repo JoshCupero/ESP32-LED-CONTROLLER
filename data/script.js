@@ -15,6 +15,7 @@ modeButtons.forEach(button => {
     });
 });
 
+// Power control
 powerButton.addEventListener("click", () => {
     powerButton.classList.toggle("selected");
 
