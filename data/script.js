@@ -1,5 +1,6 @@
 
 const modeButtons = document.querySelectorAll(".modeButton");
+const powerButton = document.getElementById("powerButton");
 const brightnessSlider = document.getElementById("brightnessSlider");
 const brightnessValue = document.getElementById("brightnessValue");
 const colorPicker = document.getElementById("colorPicker");
@@ -14,14 +15,13 @@ modeButtons.forEach(button => {
     });
 });
 
-powerButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        button.classList.toggle("selected");
-        
-        const power = button.classList.contains("selected") ? 1 : 0;
-        fetch(`/api/power?power=${power}`);
-    });
-})
+powerButton.addEventListener("click", () => {
+    powerButton.classList.toggle("selected");
+
+    const power = powerButton.classList.contains("selected") ? 1 : 0;
+
+    fetch(`/api/power?power=${power}`);
+});
 
 // Brightness control
 brightnessSlider.addEventListener("input", () => {
