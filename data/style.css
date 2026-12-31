@@ -16,12 +16,12 @@ body {
 
 #powerButton {
     cursor: pointer;
-    background-color: green;
+    background-color: red;
     color: white;
 }
 
 #powerButton.selected {
-    background-color: red;
+    background-color: green;
 }
 
 button:hover {
