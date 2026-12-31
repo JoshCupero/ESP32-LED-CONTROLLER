@@ -348,9 +348,7 @@ void setupServer() {
         }
 
         brightness = newBrightness;
-
-        FastLED.setBrightness(brightness);
-        ledsNeedUpdate = true;
+        updateBrightness();
 
         server.send(
             200, "text/plain", "Brightness set"
