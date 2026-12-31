@@ -4,21 +4,29 @@ body {
     font-family: Arial, sans-serif;
 }
 
-button {
-    background-color: blue;
-    color: white;
-    cursor: pointer;
-}
-
 .modeButton {
     cursor: pointer;
     background-color: blue;
+    color: white;
 }
 
 .modeButton.selected {
     background-color: darkblue;
 }
 
+.powerButton {
+    cursor: pointer;
+    background-color: green;
+    color: white;
+}
+
+.powerButton.selected {
+    background-color: red;
+}
+
+.powerButton.selected {
+    background-color: darkblue;
+}
 button:hover {
     background-color: darkblue;
 }

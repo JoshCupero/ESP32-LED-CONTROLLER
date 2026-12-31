@@ -17,6 +17,7 @@ CRGB dimColor(CRGB color, float dim);
 void setupServer();
 void handleWiFi();
 bool readByteArg(const char *name, int &value);
+void updateBrightness();
 
 // Server
 WebServer server(80);
@@ -25,7 +26,10 @@ bool serverStarted = false;
 // Lighting variables
 int mode = 0;
 int previousMode = -1;
+
 int brightness = 32;
+bool power = true;
+
 bool ledsNeedUpdate = true;
 
 // Button variables
@@ -96,6 +100,21 @@ void setup() {
         server.send(200, "text/plain", "Mode updated");
     });
 
+    server.on("/api/power", HTTP_GET, []() {
+        int requestedPower;
+        if (!readByteArg("power", requestedPower) || 
+        (requestedPower > 1)) {
+
+            server.send(400, "text/plain", "Missing or invalid power argument");
+            return;
+        }
+
+        power = requestedPower == 1;
+       
+        updateBrightness();
+
+        server.send(200, "text/plain", "Power updated");
+    });
 
 
     // Initialize LED strip
@@ -132,6 +151,7 @@ void loop() {
         Serial.println("Loop running");
     
     }
+
     handleWiFi();
 
     if (serverStarted) {
@@ -412,3 +432,9 @@ bool white() {
     fill_solid(leds, NUM_LEDS, CRGB::White);
     return true;
 }
+
+void updateBrightness() {
+    FastLED.setBrightness(power ? brightness : 0);
+    ledsNeedUpdate = true;
+}
+

@@ -14,6 +14,15 @@ modeButtons.forEach(button => {
     });
 });
 
+powerButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        button.classList.toggle("selected");
+        
+        const power = button.classList.contains("selected") ? 1 : 0;
+        fetch(`/api/power?power=${power}`);
+    });
+})
+
 // Brightness control
 brightnessSlider.addEventListener("input", () => {
     const brightness = brightnessSlider.value;
